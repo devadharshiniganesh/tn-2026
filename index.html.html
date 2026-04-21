@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu Election 2026 | தமிழ்நாடு தேர்தல்</title>
+<meta property="og:title" content="Tamil Nadu Election 2026 - Cast Your Vote">
+<meta property="og:description" content="தமிழ்நாடு சட்டமன்றத் தேர்தல் 2026 - Online Voting Portal">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080812;--surface:#0F0F22;--card:#161628;--card2:#1C1C34;
+  --border:#252545;--border2:#303058;
+  --text:#EEEEFF;--muted:#7777AA;--faint:#44446688;
+  --accent:#FFD700;--accent2:#FF9500;
+  --dmk:#CC0000;--admk:#006400;--tvk:#C8920A;--ntk:#E03A00;
+  --success:#00C853;--danger:#FF3D3D;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* TRICOLOR */
+.tricolor{height:6px;background:linear-gradient(90deg,#FF6B00 0% 33.3%,#FFFFFF 33.3% 66.6%,#138808 66.6% 100%)}
+
+/* HERO */
+.hero{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 50%,rgba(204,0,0,0.13) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 80% at 90% 50%,rgba(0,100,0,0.13) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 50% -10%,rgba(255,215,0,0.07) 0%,transparent 60%);
+}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--accent);opacity:0;
+  animation:floatUp var(--dur,8s) var(--delay,0s) infinite ease-in;
+}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(0) scale(0)}
+  20%{opacity:0.6}
+  80%{opacity:0.2}
+  100%{opacity:0;transform:translateY(-200px) scale(1.5)}
+}
+.hero-inner{position:relative;z-index:2;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-left{}
+.live-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);
+  border-radius:30px;padding:4px 14px;font-size:10px;
+  color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00FF88;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,0.5)}50%{opacity:0.4;box-shadow:0 0 0 4px rgba(0,255,136,0)}}
+.hero-title{font-family:'Bebas Neue';font-size:clamp(32px,6vw,58px);line-height:0.95;letter-spacing:3px;color:#fff}
+.hero-title .gold{color:var(--accent)}
+.hero-title .small{font-size:clamp(16px,3vw,28px);letter-spacing:4px;display:block;color:rgba(255,255,255,0.6);margin-bottom:4px}
+.hero-tamil{font-family:'Tiro Tamil';font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+.hero-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.meta-chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.3);
+  border-radius:8px;padding:6px 14px;font-size:12px;color:#FF9944;font-weight:500;
+}
+.hero-right{display:flex;gap:24px;flex-wrap:wrap}
+.hstat{text-align:center;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;min-width:80px}
+.hstat-n{font-family:'Bebas Neue';font-size:28px;color:var(--accent);line-height:1}
+.hstat-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* MAIN */
+.container{max-width:1080px;margin:0 auto;padding:24px 16px}
+
+/* TABS */
+.tab-bar{display:flex;gap:3px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:24px}
+.tab-btn{
+  flex:1;padding:9px 8px;border:none;border-radius:8px;
+  background:transparent;color:var(--muted);cursor:pointer;
+  font-family:'DM Sans';font-size:13px;font-weight:500;
+  transition:all 0.2s;text-align:center;
+}
+.tab-btn.active{background:var(--card2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.tab-btn:hover:not(.active){color:var(--text);background:rgba(255,255,255,0.04)}
+
+/* SECTION TITLES */
+.sec-title{
+  font-family:'Bebas Neue';font-size:24px;letter-spacing:3px;
+  color:var(--accent);margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,215,0,0.25),transparent)}
+
+/* VOTER FORM */
+.voter-form{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:20px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:500}
+.fg input,.fg select{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;color:var(--text);
+  font-size:13px;outline:none;font-family:'DM Sans';
+  transition:border-color 0.2s;
+}
+.fg input:focus,.fg select:focus{border-color:rgba(255,215,0,0.4);background:rgba(255,255,255,0.06)}
+.fg select option{background:#161628;color:var(--text)}
+.fg input::placeholder{color:var(--muted)}
+
+/* PARTY CARDS */
+.parties-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+.party-card{
+  background:var(--card);border:2px solid var(--border);
+  border-radius:16px;padding:20px;cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;overflow:hidden;
+}
+.party-card::after{
+  content:'';position:absolute;inset:0;
+  background:var(--pc,#fff);opacity:0;
+  transition:opacity 0.3s;pointer-events:none;
+}
+.party-card:hover{transform:translateY(-4px);border-color:var(--pc,#fff);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.party-card:hover::after{opacity:0.06}
+.party-card.selected{border-color:var(--pc,#fff);box-shadow:0 0 0 1px var(--pc,#fff),0 8px 32px rgba(0,0,0,0.4)}
+.party-card.selected::after{opacity:0.1}
+.party-card.already-voted{opacity:0.4;cursor:not-allowed;pointer-events:none}
+.party-card.already-voted.my-vote{opacity:0.9}
+.pc-check{
+  position:absolute;top:12px;right:12px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--pc,#fff);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  opacity:0;transition:opacity 0.2s;z-index:1;
+}
+.party-card.selected .pc-check{opacity:1}
+.pc-icon{
+  width:58px;height:58px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin-bottom:12px;
+  border:2px solid var(--pc,#fff);
+  background:rgba(255,255,255,0.04);
+  position:relative;z-index:1;
+}
+.pc-name{font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;position:relative;z-index:1}
+.pc-tamil{font-family:'Tiro Tamil';font-size:13px;color:var(--muted);margin-top:2px;position:relative;z-index:1}
+.pc-full{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4;position:relative;z-index:1}
+.pc-leader{font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:4px;position:relative;z-index:1}
+.pc-symbol{font-size:10px;color:var(--pc,#aaa);margin-top:3px;position:relative;z-index:1}
+.pc-votes{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.pc-vnum{font-family:'Bebas Neue';font-size:18px;color:var(--pc,#aaa)}
+.pc-vpct{font-size:11px;color:var(--muted)}
+.my-vote-tag{
+  font-size:9px;background:rgba(255,255,255,0.1);color:var(--pc,#fff);
+  padding:2px 6px;border-radius:4px;letter-spacing:1px;
+}
+
+/* VOTE BUTTON */
+.vote-section{text-align:center;margin:4px 0 28px}
+.vote-btn{
+  background:linear-gradient(135deg,#FF6B00 0%,#FFD700 100%);
+  color:#0A0A0A;font-family:'Bebas Neue';font-size:22px;
+  letter-spacing:3px;padding:14px 52px;border:none;
+  border-radius:50px;cursor:pointer;
+  transition:all 0.3s;box-shadow:0 4px 24px rgba(255,107,0,0.35);
+}
+.vote-btn:hover:not(:disabled){transform:scale(1.05);box-shadow:0 6px 36px rgba(255,107,0,0.55)}
+.vote-btn:active:not(:disabled){transform:scale(0.97)}
+.vote-btn:disabled{opacity:0.35;cursor:not-allowed}
+.vote-hint{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* RESULTS */
+.results-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.results-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:8px}
+.total-votes-n{font-family:'Bebas Neue';font-size:38px;color:var(--accent);line-height:1}
+.total-votes-l{font-size:11px;color:var(--muted);margin-top:2px}
+.live-badge-sm{background:#CC0000;color:#fff;font-size:9px;padding:3px 9px;border-radius:4px;letter-spacing:2px;animation:blink 1s infinite}
+.result-row{margin-bottom:16px}
+.result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.result-party-info{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.rdot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.result-nums{display:flex;align-items:center;gap:10px}
+.result-count{font-family:'Bebas Neue';font-size:20px;color:var(--accent)}
+.result-pct{font-size:12px;color:var(--muted);min-width:36px;text-align:right}
+.bar-track{height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(0.4,0,0.2,1)}
+.leading-tag{font-size:9px;background:rgba(255,215,0,0.15);color:var(--accent);padding:2px 7px;border-radius:5px;letter-spacing:1px;margin-left:6px}
+
+/* OWNER LOGIN */
+.owner-login-overlay{
+  position:fixed;inset:0;background:rgba(8,8,18,0.97);
+  display:flex;align-items:center;justify-content:center;
+  z-index:10000;backdrop-filter:blur(8px);
+}
+.owner-login-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:40px;width:100%;max-width:380px;
+  text-align:center;
+}
+.owner-crown{font-size:48px;margin-bottom:12px}
+.owner-title{font-family:'Bebas Neue';font-size:28px;letter-spacing:3px;color:var(--accent);margin-bottom:6px}
+.owner-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.owner-input{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px;color:var(--text);font-size:15px;
+  outline:none;font-family:'DM Sans';text-align:center;
+  letter-spacing:3px;margin-bottom:12px;
+  transition:border-color 0.2s;
+}
+.owner-input:focus{border-color:rgba(255,215,0,0.5)}
+.owner-login-btn{
+  width:100%;background:linear-gradient(135deg,#FF6B00,#FFD700);
+  color:#0A0A0A;font-family:'Bebas Neue';font-size:18px;
+  letter-spacing:2px;padding:12px;border:none;border-radius:10px;
+  cursor:pointer;transition:all 0.2s;
+}
+.owner-login-btn:hover{transform:scale(1.02)}
+.owner-error{color:var(--danger);font-size:12px;margin-top:8px;display:none}
+.owner-back{color:var(--muted);font-size:12px;cursor:pointer;margin-top:16px;display:block}
+.owner-back:hover{color:var(--text)}
+
+/* OWNER DASHBOARD */
+.owner-dashboard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.owner-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.owner-badge-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,150,0,0.15);border:1px solid rgba(255,150,0,0.35);
+  border-radius:8px;padding:4px 12px;font-size:11px;color:#FF9944;
+}
+.owner-logout{
+  background:rgba(255,61,61,0.1);border:1px solid rgba(255,61,61,0.25);
+  color:var(--danger);font-size:11px;padding:4px 12px;border-radius:6px;
+  cursor:pointer;font-family:'DM Sans';transition:all 0.2s;
+}
+.owner-logout:hover{background:rgba(255,61,61,0.2)}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-box-n{font-family:'Bebas Neue';font-size:26px;color:var(--accent);line-height:1}
+.stat-box-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-select{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;color:var(--text);font-size:12px;
+  outline:none;font-family:'DM Sans';cursor:pointer;
+}
+.filter-select:focus{border-color:rgba(255,215,0,0.35)}
+.filter-select option{background:#161628}
+.search-input{
+  flex:1;min-width:160px;background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);border-radius:8px;
+  padding:7px 12px;color:var(--text);font-size:12px;
+  outline:none;font-family:'DM Sans';
+}
+.search-input:focus{border-color:rgba(255,215,0,0.35)}
+.search-input::placeholder{color:var(--muted)}
+
+/* TABLE */
+.voter-table-wrap{overflow-x:auto}
+.voter-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+.voter-table th{
+  color:var(--muted);font-size:9px;text-transform:uppercase;
+  letter-spacing:1px;padding:8px 12px;text-align:left;
+  border-bottom:1px solid var(--border);font-weight:500;
+  background:var(--surface);
+}
+.voter-table th:first-child{border-radius:8px 0 0 0}
+.voter-table th:last-child{border-radius:0 8px 0 0}
+.voter-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.voter-table tr:hover td{background:rgba(255,255,255,0.02)}
+.voter-table tr:last-child td{border-bottom:none}
+.party-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:8px;font-size:10px;font-weight:500;
+}
+.pill-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.serial{color:var(--muted);font-family:'Bebas Neue';font-size:14px}
+.voter-name{font-weight:500;font-size:13px}
+.empty-state{text-align:center;padding:48px;color:var(--muted)}
+.empty-icon{font-size:44px;margin-bottom:12px}
+.export-btn{
+  background:rgba(0,200,80,0.1);border:1px solid rgba(0,200,80,0.25);
+  color:var(--success);font-size:11px;padding:6px 14px;border-radius:7px;
+  cursor:pointer;font-family:'DM Sans';transition:all 0.2s;
+}
+.export-btn:hover{background:rgba(0,200,80,0.2)}
+.refresh-btn{
+  background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);
+  color:var(--accent);font-size:11px;padding:6px 14px;border-radius:7px;
+  cursor:pointer;font-family:'DM Sans';transition:all 0.2s;
+}
+.refresh-btn:hover{background:rgba(255,215,0,0.15)}
+.pagination{display:flex;align-items:center;gap:6px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.page-btn{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  color:var(--muted);padding:5px 11px;border-radius:6px;font-size:12px;
+  cursor:pointer;transition:all 0.2s;font-family:'DM Sans';
+}
+.page-btn:hover,.page-btn.active{background:var(--card2);color:var(--text);border-color:var(--border2)}
+.page-info{font-size:11px;color:var(--muted);padding:0 6px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:12px;padding:14px 20px;font-size:13px;
+  z-index:99999;transform:translateY(80px);opacity:0;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  max-width:300px;box-shadow:0 8px 36px rgba(0,0,0,0.5);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:rgba(0,200,80,0.4);color:#44EE88}
+.toast.error{border-color:rgba(255,61,61,0.4);color:#FF7777}
+.toast-title{font-weight:600;margin-bottom:3px;font-size:14px}
+.toast-msg{font-size:11px;opacity:0.75}
+
+/* CONFETTI */
+.cf{position:fixed;width:8px;height:8px;top:-10px;pointer-events:none;z-index:99998;animation:cffall var(--d,3s) var(--dl,0s) ease-in forwards}
+@keyframes cffall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* LOADING */
+.page-loader{
+  position:fixed;inset:0;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;z-index:99997;transition:opacity 0.5s;
+}
+.page-loader.hide{opacity:0;pointer-events:none}
+.spinner{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{font-family:'Tiro Tamil';color:var(--muted);font-size:14px}
+
+/* ALREADY VOTED NOTICE */
+.voted-notice{
+  background:rgba(0,200,80,0.08);border:1px solid rgba(0,200,80,0.2);
+  border-radius:12px;padding:14px 18px;margin-bottom:16px;
+  display:none;align-items:center;gap:10px;font-size:13px;color:#44EE88;
+}
+.voted-notice.show{display:flex}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .parties-grid{grid-template-columns:1fr 1fr}
+  .hero-inner{padding:18px 16px}
+  .container{padding:14px 10px}
+  .tab-btn{font-size:11px;padding:7px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="spinner"></div>
+  <div class="loader-text">வாக்குப்பெட்டி திறக்கிறது...</div>
+</div>
+
+<!-- OWNER LOGIN OVERLAY -->
+<div class="owner-login-overlay" id="ownerLoginOverlay" style="display:none">
+  <div class="owner-login-box">
+    <div class="owner-crown">👑</div>
+    <div class="owner-title">OWNER ACCESS</div>
+    <div class="owner-sub">Enter your secret password to access the voter dashboard</div>
+    <input class="owner-input" type="password" id="ownerPwdInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkOwnerPwd()">
+    <button class="owner-login-btn" onclick="checkOwnerPwd()">UNLOCK DASHBOARD</button>
+    <div class="owner-error" id="ownerError">❌ Incorrect password. Try again.</div>
+    <span class="owner-back" onclick="hideOwnerLogin()">← Back to Voting</span>
+  </div>
+</div>
+
+<!-- TRICOLOR BAR -->
+<div class="tricolor"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="live-badge"><span class="live-dot"></span>Live Online Voting</div>
+      <div class="hero-title">
+        <span class="small">TAMIL NADU</span>
+        <span class="gold">ELECTION</span> 2026
+      </div>
+      <div class="hero-tamil">தமிழ்நாடு சட்டமன்றத் தேர்தல் — உங்கள் வாக்கு உங்கள் உரிமை</div>
+      <div class="hero-meta">
+        <div class="meta-chip">📅 23 April 2026</div>
+        <div class="meta-chip">🏛️ 234 Constituencies</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hstat"><div class="hstat-n" id="heroTotal">0</div><div class="hstat-l">Votes Cast</div></div>
+      <div class="hstat"><div class="hstat-n">6.28Cr</div><div class="hstat-l">Eligible</div></div>
+      <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l">Parties</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap">
+    <div class="tab-bar" style="flex:1;min-width:250px">
+      <button class="tab-btn active" onclick="switchTab('vote')" id="tabVote">🗳️ Vote</button>
+      <button class="tab-btn" onclick="switchTab('results')" id="tabResults">📊 Results</button>
+      <button class="tab-btn" onclick="showOwnerLogin()" id="tabOwner">👑 Owner</button>
+    </div>
+    <button class="refresh-btn" onclick="loadData(true)" style="white-space:nowrap">↻ Refresh</button>
+  </div>
+  <div style="font-size:10px;color:var(--muted);margin-bottom:16px;text-align:right" id="lastUpdated"></div>
+
+  <!-- VOTE TAB -->
+  <div id="tab-vote">
+    <div class="voted-notice" id="votedNotice">
+      <span style="font-size:20px">✅</span>
+      <div><strong>Vote Recorded!</strong> Thank you for participating. Results update in real-time.</div>
+    </div>
+
+    <div class="sec-title">Voter Details / வாக்காளர் விவரம்</div>
+    <div class="voter-form">
+      <div class="form-grid">
+        <div class="fg"><label>Full Name / பெயர்</label><input type="text" id="vName" placeholder="Enter your full name"></div>
+        <div class="fg"><label>Age / வயது</label><input type="number" id="vAge" placeholder="Must be 18+" min="18" max="110"></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>District / மாவட்டம்</label>
+          <select id="vDistrict">
+            <option value="">-- Select District --</option>
+            <option>Ariyalur</option><option>Chengalpattu</option><option>Chennai</option>
+            <option>Coimbatore</option><option>Cuddalore</option><option>Dharmapuri</option>
+            <option>Dindigul</option><option>Erode</option><option>Kallakurichi</option>
+            <option>Kanchipuram</option><option>Kanyakumari</option><option>Karur</option>
+            <option>Krishnagiri</option><option>Madurai</option><option>Mayiladuthurai</option>
+            <option>Nagapattinam</option><option>Namakkal</option><option>Nilgiris</option>
+            <option>Perambalur</option><option>Pudukkottai</option><option>Ramanathapuram</option>
+            <option>Ranipet</option><option>Salem</option><option>Sivaganga</option>
+            <option>Tenkasi</option><option>Thanjavur</option><option>Theni</option>
+            <option>Thoothukudi</option><option>Tiruchirappalli</option><option>Tirunelveli</option>
+            <option>Tiruppur</option><option>Tirupattur</option><option>Tiruvannamalai</option>
+            <option>Tiruvarur</option><option>Vellore</option><option>Villupuram</option>
+            <option>Virudhunagar</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Gender / பாலினம்</label>
+          <select id="vGender">
+            <option value="">-- Select --</option>
+            <option value="Male">Male / ஆண்</option>
+            <option value="Female">Female / பெண்</option>
+            <option value="Other">Other / மற்றவர்</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">Select Your Party / கட்சி தேர்வு செய்யுங்கள்</div>
+    <div class="parties-grid" id="partiesGrid"></div>
+
+    <div class="vote-section">
+      <button class="vote-btn" id="voteBtn" onclick="castVote()" disabled>🗳️ CAST MY VOTE</button>
+      <div class="vote-hint" id="voteHint">Please fill details and select a party above</div>
+    </div>
+  </div>
+
+  <!-- RESULTS TAB -->
+  <div id="tab-results" style="display:none">
+    <div class="results-card">
+      <div class="results-top">
+        <div>
+          <div class="total-votes-n" id="totalVotesNum">0</div>
+          <div class="total-votes-l">Total Votes Cast</div>
+        </div>
+        <div class="live-badge-sm">● LIVE</div>
+      </div>
+      <div id="resultsBar"></div>
+    </div>
+    <div class="results-card">
+      <div class="sec-title" style="margin-bottom:16px">District-wise Breakdown</div>
+      <div id="districtStats"></div>
+    </div>
+  </div>
+
+  <!-- OWNER DASHBOARD (hidden, shown after login) -->
+  <div id="tab-owner" style="display:none">
+    <div class="owner-dashboard">
+      <div class="owner-header">
+        <div>
+          <div class="sec-title" style="margin-bottom:6px">Owner Dashboard</div>
+          <span class="owner-badge-tag">👑 Admin Access</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="owner-logout" onclick="ownerLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats-row" id="ownerStats"></div>
+
+      <div class="filter-bar">
+        <input class="search-input" id="searchInput" placeholder="🔍 Search by name..." oninput="filterTable()">
+        <select class="filter-select" id="filterParty" onchange="filterTable()">
+          <option value="">All Parties</option>
+          <option value="dmk">DMK ☀️</option>
+          <option value="admk">AIADMK 🎋</option>
+          <option value="tvk">TVK 🌟</option>
+          <option value="ntk">NTK 🔱</option>
+        </select>
+        <select class="filter-select" id="filterDistrict" onchange="filterTable()">
+          <option value="">All Districts</option>
+        </select>
+        <select class="filter-select" id="filterGender" onchange="filterTable()">
+          <option value="">All Genders</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="voter-table-wrap">
+        <table class="voter-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>District</th>
+              <th>Voted For</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="voterTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle"></div>
+  <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────
+const OWNER_PWD = 'dev200506';
+const STORAGE_KEY = 'tn_election_2026_v2';
+const VOTED_KEY = 'tn_voted_2026_v2';
+const MY_PARTY_KEY = 'tn_myparty_2026_v2';
+
+const PARTIES = [
+  {id:'dmk', name:'DMK', tamil:'திமுக', full:'Dravida Munnetra Kazhagam', leader:'M.K. Stalin', ideology:'Dravidian · Social Democracy', color:'#CC0000', icon:'☀️', symbol:'Rising Sun'},
+  {id:'admk', name:'AIADMK', tamil:'அதிமுக', full:'All India Anna DMK', leader:'Edappadi K. Palaniswami', ideology:'Dravidian · Conservative', color:'#006400', icon:'🎋', symbol:'Two Leaves'},
+  {id:'tvk', name:'TVK', tamil:'தவிக', full:'Tamilaga Vettri Kazhagam', leader:'Vijay (Thalapathy)', ideology:'People-centric · Progressive', color:'#C8920A', icon:'🌟', symbol:'Rising Star'},
+  {id:'ntk', name:'NTK', tamil:'நாம் தமிழர்', full:'Naam Tamilar Katchi', leader:'Seeman', ideology:'Tamil Nationalism', color:'#E03A00', icon:'🔱', symbol:'Tiger'},
+];
+
+// ─── STATE ────────────────────────────────────────────────
+let dbData = {votes:{}, log:[]};
+let selectedParty = null;
+let hasVoted = localStorage.getItem(VOTED_KEY) === 'true';
+let ownerLoggedIn = false;
+let filteredLog = [];
+let currentPage = 1;
+const PAGE_SIZE = 20;
+
+// ─── FIREBASE REALTIME DB (free) via REST ─────────────────
+// Using JSONbin.io as free backend — replace BIN_ID after creating at jsonbin.io
+// For demo: using localStorage as fallback with shared simulation
+// PRODUCTION: Replace with your Firebase/JSONbin credentials
+
+// Simple backend using a free public JSON store
+// We'll use localStorage + broadcast simulation
+// For real deployment, swap saveData/loadData with fetch() calls
+
+function getLocalData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {votes:{},log:[]};
+  }catch(e){return {votes:{},log:[]}}
+}
+
+function setLocalData(data){
+  try{localStorage.setItem(STORAGE_KEY, JSON.stringify(data));}catch(e){}
+}
+
+async function loadData(showRefreshMsg=false){
+  dbData = getLocalData();
+  renderAll();
+  document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString('en-IN');
+  if(showRefreshMsg) showToast('success','Refreshed','Data loaded successfully');
+  document.getElementById('pageLoader').classList.add('hide');
+}
+
+async function saveData(){
+  setLocalData(dbData);
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+function init(){
+  spawnParticles();
+  loadData();
+  if(hasVoted){
+    document.getElementById('votedNotice').classList.add('show');
+  }
+  setInterval(()=>loadData(), 15000);
+}
+
+function spawnParticles(){
+  const container = document.getElementById('heroParticles');
+  for(let i=0;i<12;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;bottom:0;--dur:${6+Math.random()*8}s;--delay:${Math.random()*6}s`;
+    container.appendChild(p);
+  }
+}
+
+function renderAll(){
+  renderParties();
+  renderResults();
+  if(ownerLoggedIn) renderOwnerDashboard();
+  updateHero();
+}
+
+// ─── PARTIES ──────────────────────────────────────────────
+function renderParties(){
+  const total = Object.values(dbData.votes).reduce((a,b)=>a+b,0);
+  const myVote = localStorage.getItem(MY_PARTY_KEY);
+  document.getElementById('partiesGrid').innerHTML = PARTIES.map(p=>{
+    const v = dbData.votes[p.id]||0;
+    const pct = total ? Math.round(v/total*100) : 0;
+    const isMine = myVote === p.id;
+    const isSelected = selectedParty === p.id;
+    const disabled = hasVoted && !isMine ? ' already-voted' : (hasVoted && isMine ? ' already-voted my-vote' : '');
+    const sel = isSelected ? ' selected' : '';
+    return `<div class="party-card${sel}${disabled}" style="--pc:${p.color}" onclick="selectParty('${p.id}')">
+      <div class="pc-check">✓</div>
+      <div class="pc-icon" style="border-color:${p.color}">${p.icon}</div>
+      <div class="pc-name" style="color:${p.color}">${p.name}</div>
+      <div class="pc-tamil">${p.tamil}</div>
+      <div class="pc-full">${p.full}</div>
+      <div class="pc-leader">👤 ${p.leader}</div>
+      <div class="pc-symbol" style="color:${p.color}">Symbol: ${p.symbol}</div>
+      <div class="pc-votes">
+        <div class="pc-vnum" style="color:${p.color}">${v.toLocaleString('en-IN')} votes</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pc-vpct">${pct}%</span>
+          ${isMine?'<span class="my-vote-tag" style="color:'+p.color+'">YOUR VOTE</span>':''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  if(hasVoted){
+    document.getElementById('voteBtn').disabled = true;
+    const p = PARTIES.find(x=>x.id===myVote);
+    if(p) document.getElementById('voteHint').innerHTML = `✅ You voted for <strong style="color:${p.color}">${p.icon} ${p.name} — ${p.tamil}</strong>`;
+  }
+}
+
+function selectParty(id){
+  if(hasVoted) return;
+  selectedParty = id;
+  renderParties();
+  document.getElementById('voteBtn').disabled = false;
+  const p = PARTIES.find(x=>x.id===id);
+  document.getElementById('voteHint').innerHTML = `Selected: <strong style="color:${p.color}">${p.icon} ${p.name} — ${p.tamil}</strong>`;
+}
+
+// ─── CAST VOTE ────────────────────────────────────────────
+async function castVote(){
+  const name = document.getElementById('vName').value.trim();
+  const age = parseInt(document.getElementById('vAge').value);
+  const district = document.getElementById('vDistrict').value;
+  const gender = document.getElementById('vGender').value;
+
+  if(!name){showToast('error','Missing!','Please enter your full name');return}
+  if(!age||age<18||age>110){showToast('error','Invalid Age','You must be at least 18 years old');return}
+  if(!district){showToast('error','Missing!','Please select your district');return}
+  if(!gender){showToast('error','Missing!','Please select your gender');return}
+  if(!selectedParty){showToast('error','No Party!','Please select a party to vote for');return}
+
+  const btn = document.getElementById('voteBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Recording...';
+
+  // Re-read latest data before writing
+  dbData = getLocalData();
+
+  const p = PARTIES.find(x=>x.id===selectedParty);
+  dbData.votes[selectedParty] = (dbData.votes[selectedParty]||0) + 1;
+  dbData.log.unshift({
+    name, age, district, gender,
+    party: selectedParty,
+    partyName: p.name,
+    partyColor: p.color,
+    partyIcon: p.icon,
+    time: new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}),
+    date: new Date().toLocaleDateString('en-IN'),
+    ts: Date.now()
+  });
+
+  await saveData();
+  localStorage.setItem(VOTED_KEY,'true');
+  localStorage.setItem(MY_PARTY_KEY, selectedParty);
+  hasVoted = true;
+
+  btn.textContent = '🗳️ CAST MY VOTE';
+  document.getElementById('votedNotice').classList.add('show');
+  showToast('success','Vote Cast! 🎉',`Thank you ${name}! Your vote for ${p.name} has been recorded.`);
+  spawnConfetti(p.color);
+  renderAll();
+}
+
+// ─── RESULTS ──────────────────────────────────────────────
+function renderResults(){
+  const total = Object.values(dbData.votes).reduce((a,b)=>a+b,0);
+  document.getElementById('totalVotesNum').textContent = total.toLocaleString('en-IN');
+
+  const sorted = [...PARTIES].sort((a,b)=>(dbData.votes[b.id]||0)-(dbData.votes[a.id]||0));
+  document.getElementById('resultsBar').innerHTML = sorted.map((p,i)=>{
+    const v = dbData.votes[p.id]||0;
+    const pct = total ? Math.round(v/total*100) : 0;
+    return `<div class="result-row">
+      <div class="result-header">
+        <div class="result-party-info">
+          <div class="rdot" style="background:${p.color}"></div>
+          ${p.icon} ${p.name}
+          <span style="font-family:'Tiro Tamil';font-size:10px;color:var(--muted);margin-left:4px">${p.tamil}</span>
+          ${i===0&&total?'<span class="leading-tag">LEADING</span>':''}
+        </div>
+        <div class="result-nums">
+          <span class="result-count">${v.toLocaleString('en-IN')}</span>
+          <span class="result-pct">${pct}%</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${p.color}"></div></div>
+    </div>`;
+  }).join('');
+
+  // District breakdown
+  const distMap = {};
+  dbData.log.forEach(v=>{
+    if(!distMap[v.district]) distMap[v.district]={};
+    distMap[v.district][v.party]=(distMap[v.district][v.party]||0)+1;
+  });
+  const districts = Object.keys(distMap).sort();
+  if(!districts.length){
+    document.getElementById('districtStats').innerHTML='<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px">No votes yet</div>';
+    return;
+  }
+  document.getElementById('districtStats').innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead><tr>
+      <th style="color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:7px 10px;text-align:left;border-bottom:1px solid var(--border)">District</th>
+      ${PARTIES.map(p=>`<th style="color:${p.color};font-size:9px;text-transform:uppercase;padding:7px 10px;text-align:center;border-bottom:1px solid var(--border)">${p.icon} ${p.name}</th>`).join('')}
+      <th style="color:var(--muted);font-size:9px;text-transform:uppercase;padding:7px 10px;text-align:center;border-bottom:1px solid var(--border)">Total</th>
+    </tr></thead>
+    <tbody>${districts.map(d=>{
+      const row = distMap[d];
+      const tot = Object.values(row).reduce((a,b)=>a+b,0);
+      return `<tr>
+        <td style="padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.03);font-weight:500">${d}</td>
+        ${PARTIES.map(p=>`<td style="padding:8px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03);color:${p.color};font-family:'Bebas Neue';font-size:15px">${row[p.id]||0}</td>`).join('')}
+        <td style="padding:8px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--accent);font-family:'Bebas Neue';font-size:15px">${tot}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+// ─── OWNER LOGIN ──────────────────────────────────────────
+function showOwnerLogin(){
+  if(ownerLoggedIn){switchTab('owner');return}
+  document.getElementById('ownerLoginOverlay').style.display='flex';
+  setTimeout(()=>document.getElementById('ownerPwdInput').focus(),100);
+}
+function hideOwnerLogin(){
+  document.getElementById('ownerLoginOverlay').style.display='none';
+  document.getElementById('ownerPwdInput').value='';
+  document.getElementById('ownerError').style.display='none';
+}
+function checkOwnerPwd(){
+  const pwd = document.getElementById('ownerPwdInput').value;
+  if(pwd === OWNER_PWD){
+    ownerLoggedIn = true;
+    hideOwnerLogin();
+    document.getElementById('tabOwner').textContent='👑 Dashboard';
+    switchTab('owner');
+    renderOwnerDashboard();
+    showToast('success','Access Granted 👑','Welcome, Owner!');
+  } else {
+    document.getElementById('ownerError').style.display='block';
+    document.getElementById('ownerPwdInput').value='';
+    document.getElementById('ownerPwdInput').focus();
+  }
+}
+function ownerLogout(){
+  ownerLoggedIn=false;
+  document.getElementById('tabOwner').textContent='👑 Owner';
+  switchTab('vote');
+  showToast('success','Logged Out','Owner session ended');
+}
+
+// ─── OWNER DASHBOARD ──────────────────────────────────────
+function renderOwnerDashboard(){
+  const log = dbData.log;
+  const total = log.length;
+  const totalVotes = Object.values(dbData.votes).reduce((a,b)=>a+b,0);
+
+  // Stats
+  const maleCount = log.filter(v=>v.gender==='Male').length;
+  const femaleCount = log.filter(v=>v.gender==='Female').length;
+  const districts = [...new Set(log.map(v=>v.district))].length;
+  const leading = [...PARTIES].sort((a,b)=>(dbData.votes[b.id]||0)-(dbData.votes[a.id]||0))[0];
+  document.getElementById('ownerStats').innerHTML = `
+    <div class="stat-box"><div class="stat-box-n">${totalVotes}</div><div class="stat-box-l">Total Votes</div></div>
+    <div class="stat-box"><div class="stat-box-n">${maleCount}</div><div class="stat-box-l">Male Voters</div></div>
+    <div class="stat-box"><div class="stat-box-n">${femaleCount}</div><div class="stat-box-l">Female Voters</div></div>
+    <div class="stat-box"><div class="stat-box-n">${districts}</div><div class="stat-box-l">Districts</div></div>
+    <div class="stat-box"><div class="stat-box-n" style="color:${leading?leading.color:'var(--accent)'};font-size:18px">${leading?leading.icon+' '+leading.name:'—'}</div><div class="stat-box-l">Currently Leading</div></div>
+  `;
+
+  // District filter options
+  const allDistricts = [...new Set(log.map(v=>v.district))].sort();
+  const dSel = document.getElementById('filterDistrict');
+  dSel.innerHTML='<option value="">All Districts</option>'+allDistricts.map(d=>`<option value="${d}">${d}</option>`).join('');
+
+  filteredLog = [...log];
+  currentPage = 1;
+  renderTable();
+}
+
+function filterTable(){
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const party = document.getElementById('filterParty').value;
+  const district = document.getElementById('filterDistrict').value;
+  const gender = document.getElementById('filterGender').value;
+  filteredLog = dbData.log.filter(v=>{
+    if(search && !v.name.toLowerCase().includes(search)) return false;
+    if(party && v.party!==party) return false;
+    if(district && v.district!==district) return false;
+    if(gender && v.gender!==gender) return false;
+    return true;
+  });
+  currentPage=1;
+  renderTable();
+}
+
+function renderTable(){
+  const start=(currentPage-1)*PAGE_SIZE;
+  const page=filteredLog.slice(start,start+PAGE_SIZE);
+  const total=filteredLog.length;
+  document.getElementById('logCount2') && (document.getElementById('logCount2').textContent=`${total} record${total!==1?'s':''}`);
+  const tbody=document.getElementById('voterTableBody');
+  if(!total){
+    tbody.innerHTML=`<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🗳️</div><div>No voter records found</div></div></td></tr>`;
+    document.getElementById('pagination').innerHTML='';
+    return;
+  }
+  tbody.innerHTML=page.map((v,i)=>`
+    <tr>
+      <td class="serial">${total-(start+i)}</td>
+      <td class="voter-name">${v.name}</td>
+      <td style="color:var(--muted)">${v.age}</td>
+      <td style="color:var(--muted)">${v.gender}</td>
+      <td style="color:var(--muted)">${v.district}</td>
+      <td><span class="party-pill" style="background:${v.partyColor}18;color:${v.partyColor}"><span class="pill-dot" style="background:${v.partyColor}"></span>${v.partyIcon} ${v.partyName}</span></td>
+      <td style="color:var(--muted)">${v.time}</td>
+    </tr>`).join('');
+  renderPagination(total);
+}
+
+function renderPagination(total){
+  const pages=Math.ceil(total/PAGE_SIZE);
+  if(pages<=1){document.getElementById('pagination').innerHTML='';return}
+  let html=`<span class="page-info">${filteredLog.length} records</span>`;
+  if(currentPage>1) html+=`<button class="page-btn" onclick="goPage(${currentPage-1})">‹</button>`;
+  for(let i=1;i<=pages;i++){
+    if(i===1||i===pages||Math.abs(i-currentPage)<=1)
+      html+=`<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+    else if(Math.abs(i-currentPage)===2) html+=`<span class="page-info">…</span>`;
+  }
+  if(currentPage<pages) html+=`<button class="page-btn" onclick="goPage(${currentPage+1})">›</button>`;
+  document.getElementById('pagination').innerHTML=html;
+}
+
+function goPage(p){currentPage=p;renderTable()}
+
+function exportCSV(){
+  const headers=['#','Name','Age','Gender','District','Party','Date','Time'];
+  const rows=filteredLog.map((v,i)=>[filteredLog.length-i,v.name,v.age,v.gender,v.district,v.partyName,v.date,v.time]);
+  const csv=[headers,...rows].map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='tn_election_2026_voters.csv';
+  a.click();
+  showToast('success','Exported!',`${filteredLog.length} records downloaded as CSV`);
+}
+
+// ─── TABS ─────────────────────────────────────────────────
+function switchTab(tab){
+  ['vote','results','owner'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===tab?'block':'none';
+  });
+  ['Vote','Results','Owner'].forEach((t,i)=>{
+    const btn=document.getElementById('tab'+t);
+    if(btn) btn.classList.toggle('active',['vote','results','owner'][i]===tab);
+  });
+  if(tab==='results') renderResults();
+  if(tab==='owner' && ownerLoggedIn) renderOwnerDashboard();
+}
+
+// ─── HERO ─────────────────────────────────────────────────
+function updateHero(){
+  const total=Object.values(dbData.votes).reduce((a,b)=>a+b,0);
+  document.getElementById('heroTotal').textContent=total.toLocaleString('en-IN');
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+let toastTimer=null;
+function showToast(type,title,msg){
+  const t=document.getElementById('toast');
+  clearTimeout(toastTimer);
+  t.className=`toast ${type}`;
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3800);
+}
+
+// ─── CONFETTI ─────────────────────────────────────────────
+function spawnConfetti(color){
+  const cols=[color,'#FFD700','#FFFFFF','#FF6B00','#138808','#FF69B4'];
+  for(let i=0;i<35;i++){
+    const d=document.createElement('div');
+    d.className='cf';
+    d.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};--d:${2+Math.random()*2}s;--dl:${Math.random()*0.8}s`;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),4500);
+  }
+}
+
+// ─── START ────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
